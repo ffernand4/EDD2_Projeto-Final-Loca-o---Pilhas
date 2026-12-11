@@ -1,0 +1,50 @@
+classDiagram
+    class EmpresaLocacao {
+      -Dictionary tipos
+      -Dictionary equipamentos
+      -Dictionary contratosAbertos
+      -Dictionary contratosLiberados
+      +CadastrarTipo()
+      +CadastrarEquipamento()
+      +RegistrarContrato()
+      +LiberarContrato()
+      +DevolverProximoItem()
+    }
+    class TipoEquipamento {
+      +string Identificacao
+      +string Descricao
+      +decimal ValorDiaria
+      +Queue Disponiveis
+    }
+    class Equipamento {
+      +string Patrimonio
+      +TipoEquipamento Tipo
+      +bool Avariado
+      +bool EmUso
+      +RegistrarDevolucao()
+    }
+    class Cliente {
+      +string Documento
+      +string Nome
+    }
+    class ItemContratado {
+      +TipoEquipamento Tipo
+      +int Quantidade
+    }
+    class ContratoLocacao {
+      +int Numero
+      +Cliente Cliente
+      +DateTime DataSaida
+      +DateTime DataRetorno
+      +List ItensContratados
+      -Stack ItensLiberados
+      +CalcularValor()
+      +RegistrarDevolucao()
+    }
+    EmpresaLocacao "1" o-- "*" TipoEquipamento
+    TipoEquipamento "1" o-- "*" Equipamento
+    EmpresaLocacao "1" o-- "*" ContratoLocacao
+    ContratoLocacao "*" --> "1" Cliente
+    ContratoLocacao "1" o-- "*" ItemContratado
+    ItemContratado "*" --> "1" TipoEquipamento
+    ContratoLocacao "1" o-- "*" Equipamento : pilha de liberados
